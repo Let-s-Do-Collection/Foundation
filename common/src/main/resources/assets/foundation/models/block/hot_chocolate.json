@@ -1,0 +1,43 @@
+{
+	"format_version": "26.3",
+	"credit": "Made by Satisfy",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"particle": "foundation:block/hot_chocolate",
+		"cup": "foundation:block/hot_chocolate"
+	},
+	"elements": [
+		{
+			"from": [5, 0, 5],
+			"to": [11, 1, 11],
+			"faces": {
+				"north": {"uv": [0, 6, 6, 7], "texture": "#cup"},
+				"east": {"uv": [0, 6, 6, 7], "texture": "#cup"},
+				"south": {"uv": [0, 6, 6, 7], "texture": "#cup"},
+				"west": {"uv": [0, 6, 6, 7], "texture": "#cup"},
+				"up": {"uv": [0, 0, 6, 6], "texture": "#cup"},
+				"down": {"uv": [0, 0, 6, 6], "texture": "#cup", "cullface": "down"}
+			}
+		},
+		{
+			"from": [6, 1, 6],
+			"to": [10, 5, 10],
+			"faces": {
+				"north": {"uv": [0, 7, 4, 11], "texture": "#cup"},
+				"east": {"uv": [0, 7, 4, 11], "texture": "#cup"},
+				"south": {"uv": [0, 7, 4, 11], "texture": "#cup"},
+				"west": {"uv": [0, 7, 4, 11], "texture": "#cup"},
+				"up": {"uv": [6, 0, 10, 4], "texture": "#cup"}
+			}
+		},
+		{
+			"from": [4, 2, 8],
+			"to": [6, 5, 8],
+			"faces": {
+				"north": {"uv": [10, 0, 12, 3], "texture": "#cup"},
+				"south": {"uv": [10, 0, 12, 3], "texture": "#cup"}
+			}
+		}
+	]
+}

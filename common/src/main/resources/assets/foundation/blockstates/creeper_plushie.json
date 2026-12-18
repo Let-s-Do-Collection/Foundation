@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,half=lower": {
+      "model": "foundation:block/creeper_plushie"
+    },
+    "facing=north,half=upper": {
+      "model": "foundation:block/creeper_plushie"
+    },
+    "facing=east,half=lower": {
+      "model": "foundation:block/creeper_plushie",
+      "y": 90
+    },
+    "facing=east,half=upper": {
+      "model": "foundation:block/creeper_plushie",
+      "y": 90
+    },
+    "facing=south,half=lower": {
+      "model": "foundation:block/creeper_plushie",
+      "y": 180
+    },
+    "facing=south,half=upper": {
+      "model": "foundation:block/creeper_plushie",
+      "y": 180
+    },
+    "facing=west,half=lower": {
+      "model": "foundation:block/creeper_plushie",
+      "y": 270
+    },
+    "facing=west,half=upper": {
+      "model": "foundation:block/creeper_plushie",
+      "y": 270
+    }
+  }
+}

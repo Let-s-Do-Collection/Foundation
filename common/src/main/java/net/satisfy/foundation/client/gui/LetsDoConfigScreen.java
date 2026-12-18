@@ -37,7 +37,7 @@ public class LetsDoConfigScreen extends Screen {
     private static final List<Link> LINKS = List.of(
             new Link("website", "https://www.lets-do.ch"),
             new Link("github", "https://github.com/Let-s-Do-Collection"),
-            new Link("discord", "https://discord.com/invite/Vqu6wYZwdZ"),
+            new Link("discord", "https://discord.gg/harvestfall"),
             new Link("kofi", "https://ko-fi.com/letsdo"),
             new Link("patreon", "https://www.patreon.com/cw/u78595058")
     );

@@ -11,6 +11,9 @@ public final class FoundationTags {
     public static final TagKey<Item> CAKE_CUTTERS = TagKey.create(Registries.ITEM, Foundation.identifier("cake_cutters"));
     public static final TagKey<Block> ATTRACTS_FIREFLIES = TagKey.create(Registries.BLOCK, Foundation.identifier("attracts_fireflies"));
 
+    public static final TagKey<Item> WINE_COOLER_BOTTLES = TagKey.create(Registries.ITEM, Foundation.identifier("wine_cooler_bottles"));
+    public static final TagKey<Item> WINE_COOLER_ICE = TagKey.create(Registries.ITEM, Foundation.identifier("wine_cooler_ice"));
+
     private FoundationTags() {
     }
 }

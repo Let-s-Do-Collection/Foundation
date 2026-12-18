@@ -12,6 +12,8 @@ public class FoundationNeoForgeConfig {
     public static final ModConfigSpec.BooleanValue ENABLE_ATTRIBUTE_ICONS;
     public static final ModConfigSpec.BooleanValue SHOW_BLOCK_NOTICES;
     public static final ModConfigSpec.BooleanValue SHOW_TUTORIALS;
+    public static final ModConfigSpec.BooleanValue SHOW_WINE_COOLER_INFO;
+    public static final ModConfigSpec.BooleanValue SHOW_TOY_BRICK_INFO;
 
     public static boolean enableImprovedTooltips = true;
     public static boolean enableRarityColors = true;
@@ -20,6 +22,8 @@ public class FoundationNeoForgeConfig {
     public static boolean enableAttributeIcons = true;
     public static boolean showBlockNotices = true;
     public static boolean showTutorials = true;
+    public static boolean showWineCoolerInfo = true;
+    public static boolean showToyBrickInfo = true;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -32,6 +36,8 @@ public class FoundationNeoForgeConfig {
         ENABLE_ATTRIBUTE_ICONS = builder.comment("Item attributes like armor and attack damage show an icon in front of their value.").define("enableAttributeIcons", true);
         SHOW_BLOCK_NOTICES = builder.comment("Shows a short confirmation next to a block after you use it.").define("showBlockNotices", true);
         SHOW_TUTORIALS = builder.comment("Shows short step-by-step tips at the top of the screen. Each tip appears only once.").define("showTutorials", true);
+        SHOW_WINE_COOLER_INFO = builder.comment("Shows what is inside a Wine Cooler while you look at it.").define("showWineCoolerInfo", true);
+        SHOW_TOY_BRICK_INFO = builder.comment("Shows what you can do with Toy Bricks and the Toy Brick Box while you look at them.").define("showToyBrickInfo", true);
         builder.pop();
 
         COMMON_CONFIG = builder.build();
@@ -53,5 +59,7 @@ public class FoundationNeoForgeConfig {
         enableAttributeIcons = ENABLE_ATTRIBUTE_ICONS.get();
         showBlockNotices = SHOW_BLOCK_NOTICES.get();
         showTutorials = SHOW_TUTORIALS.get();
+        showWineCoolerInfo = SHOW_WINE_COOLER_INFO.get();
+        showToyBrickInfo = SHOW_TOY_BRICK_INFO.get();
     }
 }

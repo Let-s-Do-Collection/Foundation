@@ -31,4 +31,12 @@ public class PlatformHelperImpl extends PlatformHelper {
     public static boolean showTutorials() {
         return FoundationNeoForgeConfig.showTutorials;
     }
+
+    public static boolean showWineCoolerInfo() {
+        return FoundationNeoForgeConfig.showWineCoolerInfo;
+    }
+
+    public static boolean showToyBrickInfo() {
+        return FoundationNeoForgeConfig.showToyBrickInfo;
+    }
 }

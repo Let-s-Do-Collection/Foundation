@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "foundation:mulled_wine",
+    {
+      "id": "#vinery:small_bottle",
+      "required": false
+    },
+    {
+      "id": "brewery:whiskey_ak",
+      "required": false
+    },
+    {
+      "id": "brewery:whiskey_cristelwalker",
+      "required": false
+    }
+  ]
+}

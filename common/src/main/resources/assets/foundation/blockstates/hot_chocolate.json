@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "foundation:block/hot_chocolate"
+    },
+    "facing=east": {
+      "model": "foundation:block/hot_chocolate",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "foundation:block/hot_chocolate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "foundation:block/hot_chocolate",
+      "y": 270
+    }
+  }
+}

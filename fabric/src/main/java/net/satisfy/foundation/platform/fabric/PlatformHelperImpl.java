@@ -36,4 +36,12 @@ public class PlatformHelperImpl extends PlatformHelper {
     public static boolean showTutorials() {
         return config().infoTooltips.showTutorials;
     }
+
+    public static boolean showWineCoolerInfo() {
+        return config().infoTooltips.showWineCoolerInfo;
+    }
+
+    public static boolean showToyBrickInfo() {
+        return config().infoTooltips.showToyBrickInfo;
+    }
 }

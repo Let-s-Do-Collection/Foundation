@@ -13,6 +13,9 @@
     "TooltipRenderUtilMixin"
   ],
   "mixins": [
+    "PoiTypeAccessor",
+    "PoiTypesAccessor",
+    "StructurePiecesBuilderMixin",
     "ZombieMixin"
   ],
   "injectors": {

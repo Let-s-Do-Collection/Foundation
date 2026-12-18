@@ -1,0 +1,139 @@
+{
+  "variants": {
+    "bricks=0,facing=north": {
+      "model": "foundation:block/toy_brick_box_open"
+    },
+    "bricks=1,facing=north": {
+      "model": "foundation:block/toy_brick_box_open"
+    },
+    "bricks=2,facing=north": {
+      "model": "foundation:block/toy_brick_box_open"
+    },
+    "bricks=3,facing=north": {
+      "model": "foundation:block/toy_brick_box_open"
+    },
+    "bricks=4,facing=north": {
+      "model": "foundation:block/toy_brick_box_open"
+    },
+    "bricks=5,facing=north": {
+      "model": "foundation:block/toy_brick_box_open"
+    },
+    "bricks=6,facing=north": {
+      "model": "foundation:block/toy_brick_box_open"
+    },
+    "bricks=7,facing=north": {
+      "model": "foundation:block/toy_brick_box_open"
+    },
+    "bricks=8,facing=north": {
+      "model": "foundation:block/toy_brick_box"
+    },
+    "bricks=0,facing=east": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 90
+    },
+    "bricks=1,facing=east": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 90
+    },
+    "bricks=2,facing=east": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 90
+    },
+    "bricks=3,facing=east": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 90
+    },
+    "bricks=4,facing=east": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 90
+    },
+    "bricks=5,facing=east": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 90
+    },
+    "bricks=6,facing=east": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 90
+    },
+    "bricks=7,facing=east": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 90
+    },
+    "bricks=8,facing=east": {
+      "model": "foundation:block/toy_brick_box",
+      "y": 90
+    },
+    "bricks=0,facing=south": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 180
+    },
+    "bricks=1,facing=south": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 180
+    },
+    "bricks=2,facing=south": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 180
+    },
+    "bricks=3,facing=south": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 180
+    },
+    "bricks=4,facing=south": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 180
+    },
+    "bricks=5,facing=south": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 180
+    },
+    "bricks=6,facing=south": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 180
+    },
+    "bricks=7,facing=south": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 180
+    },
+    "bricks=8,facing=south": {
+      "model": "foundation:block/toy_brick_box",
+      "y": 180
+    },
+    "bricks=0,facing=west": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 270
+    },
+    "bricks=1,facing=west": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 270
+    },
+    "bricks=2,facing=west": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 270
+    },
+    "bricks=3,facing=west": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 270
+    },
+    "bricks=4,facing=west": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 270
+    },
+    "bricks=5,facing=west": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 270
+    },
+    "bricks=6,facing=west": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 270
+    },
+    "bricks=7,facing=west": {
+      "model": "foundation:block/toy_brick_box_open",
+      "y": 270
+    },
+    "bricks=8,facing=west": {
+      "model": "foundation:block/toy_brick_box",
+      "y": 270
+    }
+  }
+}

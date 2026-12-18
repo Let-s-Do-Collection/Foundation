@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,ice=false": {
+      "model": "foundation:block/wine_cooler"
+    },
+    "facing=north,ice=true": {
+      "model": "foundation:block/wine_cooler_ice"
+    },
+    "facing=east,ice=false": {
+      "model": "foundation:block/wine_cooler",
+      "y": 90
+    },
+    "facing=east,ice=true": {
+      "model": "foundation:block/wine_cooler_ice",
+      "y": 90
+    },
+    "facing=south,ice=false": {
+      "model": "foundation:block/wine_cooler",
+      "y": 180
+    },
+    "facing=south,ice=true": {
+      "model": "foundation:block/wine_cooler_ice",
+      "y": 180
+    },
+    "facing=west,ice=false": {
+      "model": "foundation:block/wine_cooler",
+      "y": 270
+    },
+    "facing=west,ice=true": {
+      "model": "foundation:block/wine_cooler_ice",
+      "y": 270
+    }
+  }
+}

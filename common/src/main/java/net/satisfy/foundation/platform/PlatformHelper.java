@@ -37,4 +37,14 @@ public class PlatformHelper {
     public static boolean showTutorials() {
         throw new AssertionError();
     }
+
+    @ExpectPlatform
+    public static boolean showWineCoolerInfo() {
+        throw new AssertionError();
+    }
+
+    @ExpectPlatform
+    public static boolean showToyBrickInfo() {
+        throw new AssertionError();
+    }
 }

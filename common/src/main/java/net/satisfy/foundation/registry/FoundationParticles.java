@@ -17,6 +17,9 @@ public final class FoundationParticles {
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Foundation.MOD_ID, Registries.PARTICLE_TYPE);
 
     public static final RegistrySupplier<SimpleParticleType> SOUP_BUBBLE = PARTICLE_TYPES.register("soup_bubble", () -> new SimpleParticleType(false) {});
+    public static final RegistrySupplier<SimpleParticleType> MUG_STEAM = PARTICLE_TYPES.register("mug_steam", () -> new SimpleParticleType(false) {});
+    public static final RegistrySupplier<SimpleParticleType> COLD_MIST = PARTICLE_TYPES.register("cold_mist", () -> new SimpleParticleType(false) {});
+    public static final RegistrySupplier<SimpleParticleType> FROST_SPARKLE = PARTICLE_TYPES.register("frost_sparkle", () -> new SimpleParticleType(false) {});
     public static final RegistrySupplier<SimpleParticleType> SOUP_STEAM = PARTICLE_TYPES.register("soup_steam", () -> new SimpleParticleType(false) {});
     public static final RegistrySupplier<SimpleParticleType> SOUP_COOKING_BUBBLE = PARTICLE_TYPES.register("soup_cooking_bubble", () -> new SimpleParticleType(false) {});
     public static final RegistrySupplier<ParticleType<ColorParticleOption>> COLORED_SOUP_BUBBLE = PARTICLE_TYPES.register("colored_soup_bubble", FoundationParticles::colored);

@@ -1,0 +1,105 @@
+{
+  "block.toy_brick.attach": {
+    "subtitle": "subtitles.foundation.block.toy_brick.attach",
+    "sounds": [
+      {
+        "name": "foundation:block/toy_brick/place1",
+        "volume": 0.5
+      },
+      {
+        "name": "foundation:block/toy_brick/place2",
+        "volume": 0.5
+      },
+      {
+        "name": "foundation:block/toy_brick/place3",
+        "volume": 0.5
+      }
+    ]
+  },
+  "block.toy_brick.detach": {
+    "subtitle": "subtitles.foundation.block.toy_brick.detach",
+    "sounds": [
+      {
+        "name": "foundation:block/toy_brick/break1",
+        "volume": 0.5
+      },
+      {
+        "name": "foundation:block/toy_brick/break2",
+        "volume": 0.5
+      },
+      {
+        "name": "foundation:block/toy_brick/break3",
+        "volume": 0.5
+      }
+    ]
+  },
+  "block.toy_brick_box.rattle": {
+    "subtitle": "subtitles.foundation.block.toy_brick_box.rattle",
+    "sounds": [
+      {
+        "name": "foundation:block/toy_brick_box/rattle1",
+        "volume": 0.5
+      },
+      {
+        "name": "foundation:block/toy_brick_box/rattle2",
+        "volume": 0.5
+      },
+      {
+        "name": "foundation:block/toy_brick_box/rattle3",
+        "volume": 0.5
+      }
+    ]
+  },
+  "block.toy_brick_box.insert": {
+    "subtitle": "subtitles.foundation.block.toy_brick_box.insert",
+    "sounds": [
+      {
+        "name": "foundation:block/toy_brick_box/insert1",
+        "volume": 0.5
+      },
+      {
+        "name": "foundation:block/toy_brick_box/insert2",
+        "volume": 0.5
+      },
+      {
+        "name": "foundation:block/toy_brick_box/insert3",
+        "volume": 0.5
+      }
+    ]
+  },
+  "block.toy_brick_box.open": {
+    "subtitle": "subtitles.foundation.block.toy_brick_box.open",
+    "sounds": [
+      {
+        "name": "minecraft:block/cobweb/break1",
+        "volume": 0.7,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:block/cobweb/break2",
+        "volume": 0.7,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:block/cobweb/break3",
+        "volume": 0.7,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:item/book/open_flip1",
+        "volume": 0.5,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:item/book/open_flip2",
+        "volume": 0.5,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:item/book/open_flip3",
+        "volume": 0.5,
+        "pitch": 0.8
+      }
+    ]
+  }
+}

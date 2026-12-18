@@ -31,5 +31,11 @@ public class FoundationFabricConfig implements ConfigData {
 
         @ConfigEntry.Gui.Tooltip
         public boolean showTutorials = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean showWineCoolerInfo = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean showToyBrickInfo = true;
     }
 }

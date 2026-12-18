@@ -1,0 +1,83 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "foundation:block/toy_brick_box_front",
+    "side_0": "foundation:block/toy_brick_box_side_0",
+    "side_1": "foundation:block/toy_brick_box_side_1",
+    "top": "foundation:block/toy_brick_box_top",
+    "bottom": "foundation:block/toy_brick_box_bottom",
+    "particle": "foundation:block/toy_brick_box_front"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        2
+      ],
+      "to": [
+        13,
+        10,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#front"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "texture": "#side_1"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#front"
+        },
+        "west": {
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "texture": "#side_0"
+        },
+        "up": {
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "rotation": 90,
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "rotation": 90,
+          "texture": "#bottom"
+        }
+      }
+    }
+  ]
+}
