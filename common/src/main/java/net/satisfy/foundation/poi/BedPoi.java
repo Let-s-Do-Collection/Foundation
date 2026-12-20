@@ -22,7 +22,7 @@ public final class BedPoi {
     }
 
     public static void init() {
-        LifecycleEvent.SETUP.register(BedPoi::registerAllBeds);
+        LifecycleEvent.SERVER_BEFORE_START.register(server -> registerAllBeds());
     }
 
     public static synchronized void registerAllBeds() {

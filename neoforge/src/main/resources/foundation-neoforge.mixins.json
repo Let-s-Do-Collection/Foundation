@@ -9,7 +9,8 @@
   ],
   "mixins": [
     "ComposterBlockMixin",
-    "MimicBlockEntityMixin"
+    "MimicBlockEntityMixin",
+    "claim.FireBlockBurnMixin"
   ],
   "injectors": {
     "defaultRequire": 1

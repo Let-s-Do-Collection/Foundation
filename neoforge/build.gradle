@@ -26,10 +26,17 @@ configurations {
 
 repositories {
     maven { name = "NeoForged"; url = "https://maven.neoforged.net/releases" }
+    maven { url = "https://api.modrinth.com/maven"; content { includeGroup "maven.modrinth" } }
+    maven { name = "Create"; url = "https://maven.createmod.net"; content { includeGroup "dev.engine-room.flywheel"; includeGroup "net.createmod.ponder" } }
+    maven { name = "Registrate"; url = "https://maven.ithundxr.dev/snapshots"; content { includeGroup "com.tterrag.registrate" } }
 }
 
 dependencies {
     neoForge "net.neoforged:neoforge:${rootProject.neoforge_version}"
+    modCompileOnly("maven.modrinth:create:${rootProject.create_version}") { transitive = false }
+    modCompileOnly("dev.engine-room.flywheel:flywheel-neoforge-${rootProject.minecraft_version}:${rootProject.flywheel_version}") { transitive = false }
+    modCompileOnly("net.createmod.ponder:ponder-neoforge:${rootProject.ponder_version}") { transitive = false }
+    modCompileOnly("com.tterrag.registrate:Registrate:${rootProject.registrate_version}") { transitive = false }
     modApi "dev.architectury:architectury-neoforge:${rootProject.architectury_version}"
 
     common(project(path: ":common", configuration: "namedElements")) { transitive false }

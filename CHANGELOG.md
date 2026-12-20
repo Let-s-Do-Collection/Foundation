@@ -1,3 +1,10 @@
+[1.1.2]
+
+**Fixed**
+* Beds from mods that load late are now found by villagers as well
+
+***
+
 [1.1.1]
 
 **Added**

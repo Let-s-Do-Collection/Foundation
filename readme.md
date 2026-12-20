@@ -1,7 +1,9 @@
-# [Let's Do] Foundation
+<p align="center">
+  <img src="https://lets-do.ch/assets/mod-logos/foundation.webp" alt="[Let's Do] Foundation" width="600">
+</p>
 
 Foundation holds the things every Let's Do mod needs but no single mod should own: HUD panels, tooltips, seats, storage
-shelves, food with effects, particles, banners and a handful of helpers. 
+shelves, food with effects, particles, banners, claims and a handful of helpers.
 
 ---
 
@@ -9,31 +11,44 @@ shelves, food with effects, particles, banners and a handful of helpers.
 
 | Area | Package | What it gives you | Guide |
 |---|---|---|---|
-| HUD panels | `overlay` | "Look at a block, see what to do" panels | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/HUD-Panels) |
-| Tutorials | `overlay` | Step-by-step tips with a progress bar, from code or JSON in a resource pack | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Tutorials) |
-| Creative tabs | `client.creative` | Categories as side tabs on the left of your creative tab | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Creative-Tabs) |
-| Armor | `armor`, `client.armor` | Textured and dyeable armor items, custom 3D armor models, armor sets with set tooltips | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Armor) |
-| Model templates | `assets/foundation/models` | Shared parent models for cabinets, drawers, tables and wall decorations | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Model-Templates) |
-| Tooltips | `tooltip` | "Can be placed" + `[SHIFT]` details, coloured tooltip borders | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Tooltips) |
-| Rarity | `rarity` | Custom item rarities: solid, gradient and animated name colors with a label line | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Rarity) |
-| Particles | `particle`, `registry` | Soup, steam, water, dye splash, feather, firefly, drifting leaves/fluff | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Particles) |
-| Ambience | `ambient` | Fireflies around lanterns at night | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Ambience) |
-| Seats | `seat`, `block` | Chairs, benches, anything you can sit on | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Seats) |
-| Storage | `storage` | Shelves / racks that show their items, ready-made wall shelf | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Storage) |
-| Compostables | `compostable` | Compostable items on Fabric and NeoForge | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Compostables) |
-| Villager trades | `trade` | Sell and buy trades for emeralds | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Villager-Trades) |
-| Zombie equipment | `entity.equipment` | Items for spawning zombies, without your own mixin | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Zombie-Equipment) |
-| Food | `food` | Food & drinks with effects, placeable dishes and drinks, ingredient effects | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Food) |
-| Blocks | `block` | Facing, line-connecting, stackable, cake, berry bush, sink, wardrobe, dresser, window, shutter … | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Blocks) |
-| Woods | `wood`, `client.wood` | Signs, hanging signs, boats and chest boats for custom wood types | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Woods) |
-| Menus | `menu` | Filtered slots, result slots with XP | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Menus) |
-| Mimic blocks | `block.mimic`, `client.mimic` | Blocks that take on the texture of an applied block or show a stored block | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Mimic-Blocks) |
-| Mob AI | `entity.ai` | Attack goal that waits for the animation, random idle actions | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Mob-AI) |
-| Banner | `banner` | The Completionist Banner every mod gets | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Banner) |
-| Recipes | `recipe`, `compat` | Recipe unlock book, REI/JEI layout helpers | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Recipes) |
-| Utilities | `util`, `render`, `text`, `advancement` | Registration, shapes, dyeing, item rendering, triggers … | [Guide](https://github.com/Let-s-Do-Collection/Foundation/wiki/Utilities) |
+| Ambience | `ambient` | Fireflies around lanterns at night | [Guide](https://lets-do.ch/wiki/foundation/ambience/) |
+| Armor | `armor`, `client.armor` | Textured and dyeable armor items, custom 3D armor models, armor sets with set tooltips | [Guide](https://lets-do.ch/wiki/foundation/armor/) |
+| Banner | `banner` | The Completionist Banner every mod gets | [Guide](https://lets-do.ch/wiki/foundation/banner/) |
+| Blocks | `block` | Facing, line-connecting, stackable, cake, berry bush, sink, wardrobe, dresser, window, shutter … | [Guide](https://lets-do.ch/wiki/foundation/blocks/) |
+| Claims | `claim`, `client.claim` | Protected territories from the map, friends, shared territories, loaded chunks, admin commands, Create compat | [Guide](https://lets-do.ch/wiki/foundation/claims/) |
+| Compostables | `compostable` | Compostable items on Fabric and NeoForge | [Guide](https://lets-do.ch/wiki/foundation/compostables/) |
+| Config | `client.gui` | Foundation's own tooltip config, Let's Do config start screen | [Guide](https://lets-do.ch/wiki/foundation/config/) |
+| Creative tabs | `client.creative` | Categories as side tabs on the left of your creative tab, framed tab tooltips | [Guide](https://lets-do.ch/wiki/foundation/creative-tabs/) |
+| Flammables | `flammable` | Make blocks burn like wood, wool, hay or plants, or with custom fire odds | [Guide](https://lets-do.ch/wiki/foundation/flammables/) |
+| Fog | `client.fog` | Shared biome fog that blends between mods | [Guide](https://lets-do.ch/wiki/foundation/fog/) |
+| Food | `food` | Food & drinks with effects, placeable dishes, ingredient effects | [Guide](https://lets-do.ch/wiki/foundation/food/) |
+| HUD panels | `overlay` | "Look at a block or entity, see what to do" panels, notices | [Guide](https://lets-do.ch/wiki/foundation/hud-panels/) |
+| Menus | `menu` | Filtered slots, result slots with XP | [Guide](https://lets-do.ch/wiki/foundation/menus/) |
+| Mimic blocks | `block.mimic`, `client.mimic` | Blocks that take on the texture of an applied block or show a stored block | [Guide](https://lets-do.ch/wiki/foundation/mimic-blocks/) |
+| Mob AI | `entity.ai` | Attack goal that waits for the animation, random idle actions | [Guide](https://lets-do.ch/wiki/foundation/mob-ai/) |
+| Model templates | `assets/foundation/models` | Shared parent models for cabinets, drawers, tables and wall decorations | [Guide](https://lets-do.ch/wiki/foundation/model-templates/) |
+| Particles | `particle`, `registry` | Soup, steam, water, dye splash, feather, firefly, fly, drifting leaves/needles/fluff | [Guide](https://lets-do.ch/wiki/foundation/particles/) |
+| Rarity | `rarity` | Custom item rarities: solid, gradient and animated name colors, label line and tooltip frames | [Guide](https://lets-do.ch/wiki/foundation/rarity/) |
+| Recipes | `recipe`, `compat` | Recipe unlock book, REI/JEI layout helpers | [Guide](https://lets-do.ch/wiki/foundation/recipes/) |
+| Seats | `seat`, `block` | Chairs, benches, anything you can sit on | [Guide](https://lets-do.ch/wiki/foundation/seats/) |
+| Storage | `storage` | Shelves / racks that show their items, ready-made wall shelf | [Guide](https://lets-do.ch/wiki/foundation/storage/) |
+| Tooltips | `tooltip` | "Can be placed" + `[SHIFT]` details, coloured tooltip borders, attribute icons | [Guide](https://lets-do.ch/wiki/foundation/tooltips/) |
+| Tutorials | `overlay` | Step-by-step tips with a progress bar, from code or JSON in a resource pack | [Guide](https://lets-do.ch/wiki/foundation/tutorials/) |
+| Utilities | `util`, `render`, `text`, `advancement` | Registration, shapes, dyeing, item rendering, triggers … | [Guide](https://lets-do.ch/wiki/foundation/utilities/) |
+| Villager trades | `trade` | Sell and buy trades for emeralds | [Guide](https://lets-do.ch/wiki/foundation/villager-trades/) |
+| Villages | `village`, `poi` | Your own buildings in villages with a limit per village, villagers sleeping in modded beds | [Guide](https://lets-do.ch/wiki/foundation/villages/) |
+| Woods | `wood`, `client.wood` | Signs, hanging signs, boats and chest boats for custom wood types | [Guide](https://lets-do.ch/wiki/foundation/woods/) |
+| Zombie equipment | `entity.equipment` | Items for spawning zombies, without your own mixin | [Guide](https://lets-do.ch/wiki/foundation/zombie-equipment/) |
 
-Coming from Farm & Charm's old helpers? See the [migration table](https://github.com/Let-s-Do-Collection/Foundation/wiki/Migration).
+## Tags
+
+| Tag | Use | Guide |
+|---|---|---|
+| `#foundation:cake_cutters` (item) | items that cut slices off a `SliceableCakeBlock` | [Blocks](https://lets-do.ch/wiki/foundation/blocks/#cake-cutters) |
+| `#foundation:attracts_fireflies` (block) | blocks that get fireflies at night | [Ambience](https://lets-do.ch/wiki/foundation/ambience/) |
+| `#foundation:claim_public` (block, entity) | blocks and entities everyone may use inside claims | [Claims](https://lets-do.ch/wiki/foundation/claims/) |
+
+Coming from Farm & Charm's old helpers? See the [migration table](https://lets-do.ch/wiki/foundation/migration/).
 
 ---
 
@@ -48,7 +63,7 @@ Coming from Farm & Charm's old helpers? See the [migration table](https://github
 **2. `gradle.properties`**
 
 ```properties
-foundation_version=1.0.1
+foundation_version=1.1.2
 ```
 
 **3. Root `build.gradle`** – inside `allprojects { repositories { … } }`:
@@ -74,7 +89,7 @@ include(modImplementation("net.satisfy.foundation:foundation-neoforge:${rootProj
 
 ```json
 // fabric.mod.json → "depends"
-"foundation": ">=1.0.0"
+"foundation": ">=1.1.2"
 ```
 
 ```toml
@@ -82,7 +97,7 @@ include(modImplementation("net.satisfy.foundation:foundation-neoforge:${rootProj
 [[dependencies.your_mod_id]]
 modId = "foundation"
 type = "required"
-versionRange = "[1.0.0,)"
+versionRange = "[1.1.2,)"
 ordering = "AFTER"
 side = "BOTH"
 ```
@@ -116,7 +131,7 @@ public class StoolBlock extends ChairBlock {
 Something belongs in Foundation when **all** of these are true:
 
 1. At least two Let's Do mods would use it unchanged.
-2. It has no content of its own – no items, blocks or recipes that players see.
+2. It adds no items, blocks or recipes for a single mod. Content that belongs to the whole collection, like the winter gifts or the Completionist Banner, is the exception.
 3. It does not read any mod's config. Mods pass switches in (see `FireflyAmbience.init`, `InfoTooltip.when`).
 
 Everything else stays in the mod. When in doubt, keep it in the mod and move it later.

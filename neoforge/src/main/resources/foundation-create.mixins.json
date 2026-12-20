@@ -1,0 +1,22 @@
+{
+  "required": false,
+  "package": "net.satisfy.foundation.neoforge.core.mixin.create",
+  "plugin": "net.satisfy.foundation.neoforge.core.mixin.create.CreateMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "mixins": [
+    "ArmBlockEntityMixin",
+    "BlockBreakingDamageMixin",
+    "BlockBreakingKineticBlockEntityMixin",
+    "BlockBreakingMovementBehaviourMixin",
+    "CapManipulationBehaviourBaseMixin",
+    "ChuteBlockEntityMixin",
+    "ContraptionMixin",
+    "DeployerFakePlayerAccessor",
+    "MovementBehaviourMixin",
+    "SchematicannonBlockEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

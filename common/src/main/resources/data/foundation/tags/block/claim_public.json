@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:crafting_table",
+    "minecraft:ender_chest",
+    "minecraft:enchanting_table",
+    "minecraft:bell",
+    "minecraft:cartography_table",
+    "minecraft:stonecutter",
+    "minecraft:loom",
+    "minecraft:smithing_table",
+    "minecraft:grindstone",
+    {
+      "id": "#waystones:waystone",
+      "required": false
+    },
+    {
+      "id": "#waystones:sharestone",
+      "required": false
+    },
+    {
+      "id": "#create:table_cloths",
+      "required": false
+    },
+    {
+      "id": "#tombstone:graves",
+      "required": false
+    }
+  ]
+}

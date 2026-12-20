@@ -1,5 +1,6 @@
 package net.satisfy.foundation;
 
+import net.satisfy.foundation.claim.Claims;
 import net.satisfy.foundation.overlay.BlockNotice;
 import net.minecraft.resources.ResourceLocation;
 import net.satisfy.foundation.gift.RedeemCommand;
@@ -44,6 +45,7 @@ public class Foundation {
         RedeemCommand.init();
         BedPoi.init();
         VillageBuildings.init();
+        Claims.init();
     }
 
     /** Shortcut for {@code foundation:<path>}, saves some typing. */

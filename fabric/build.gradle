@@ -29,6 +29,7 @@ dependencies {
     modApi "dev.architectury:architectury-fabric:${rootProject.architectury_version}"
     modApi("me.shedaniel.cloth:cloth-config-fabric:${rootProject.cloth_config_version}") { exclude group: "net.fabricmc.fabric-api" }
     modCompileOnly "com.terraformersmc:modmenu:${rootProject.mod_menu_version}"
+    modCompileOnly("me.lucko:fabric-permissions-api:${rootProject.fabric_permissions_version}") { transitive = false }
 
     common(project(path: ":common", configuration: "namedElements")) { transitive false }
     shadowCommon(project(path: ":common", configuration: "transformProductionFabric")) { transitive false }

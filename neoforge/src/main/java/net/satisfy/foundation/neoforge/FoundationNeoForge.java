@@ -17,6 +17,7 @@ public class FoundationNeoForge {
         modEventBus.addListener(FoundationNeoForgeConfig::onLoad);
         modEventBus.addListener(FoundationNeoForgeConfig::onReload);
         Foundation.init();
+        NeoForgePermissions.init();
         modEventBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(FoundationFlammables::apply));
         modEventBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(FoundationCompostables::apply));
     }

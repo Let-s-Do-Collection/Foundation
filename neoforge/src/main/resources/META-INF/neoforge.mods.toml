@@ -9,6 +9,9 @@ config = "foundation-neoforge.mixins.json"
 [[mixins]]
 config = "foundation-common.mixins.json"
 
+[[mixins]]
+config = "foundation-create.mixins.json"
+
 [[mods]]
 modId = "foundation"
 version = "${version}"
