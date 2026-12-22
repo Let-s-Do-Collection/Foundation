@@ -1,5 +1,6 @@
 package net.satisfy.foundation;
 
+import net.satisfy.foundation.recipe.GrandmothersRecipeBookItem;
 import net.satisfy.foundation.claim.Claims;
 import net.satisfy.foundation.overlay.BlockNotice;
 import net.minecraft.resources.ResourceLocation;
@@ -41,6 +42,7 @@ public class Foundation {
         BlockNotice.init();
         SetTextPacket.init();
         RecipeUnlockSync.init();
+        GrandmothersRecipeBookItem.init();
         PlaceRecipePacket.init();
         RedeemCommand.init();
         BedPoi.init();

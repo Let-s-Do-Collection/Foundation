@@ -4,7 +4,6 @@ import com.mojang.datafixers.util.Pair;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -39,24 +38,14 @@ public class IngredientEffectFoodItem extends Item implements IngredientEffectCa
             }
         }
         int stage = IngredientEffects.getStage(stack);
-        int slot = -1;
-        Inventory inv = null;
-        if (user instanceof Player player && !player.isCreative()) {
-            inv = player.getInventory();
-            slot = inv.findSlotMatchingUnusedItem(stack);
-        }
-        ItemStack eaten = user.eat(world, stack);
-        if (inv != null && stage < this.foodStages) {
+        ItemStack eaten = IngredientEffects.eat(user, world, stack);
+        if (user instanceof Player player && !player.isCreative() && stage < this.foodStages) {
             ItemStack next = IngredientEffects.setStage(new ItemStack(this), stage + 1);
-            if (slot >= 0 && slot < inv.items.size()) {
-                if (inv.getItem(slot).isEmpty()) {
-                    inv.add(slot, next);
-                    return eaten;
-                }
+            if (eaten.isEmpty()) {
+                return next;
             }
-            int space = inv.getSlotWithRemainingSpace(next);
-            if (space >= 0 && space < inv.items.size()) {
-                inv.add(space, next);
+            if (!world.isClientSide && !player.getInventory().add(next)) {
+                player.drop(next, false);
             }
         }
         return eaten;

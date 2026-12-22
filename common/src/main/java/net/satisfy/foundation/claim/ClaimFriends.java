@@ -82,6 +82,7 @@ public final class ClaimFriends {
             String name = data.friends(player.getUUID()).get(payload.id());
             if (name != null) {
                 data.removeFriend(player.getUUID(), payload.id());
+                ClaimSync.sendAll(server);
                 send(player);
                 Claims.tell(player, "message.foundation.claims.friend_removed", ChatFormatting.GRAY, name);
             }
@@ -139,6 +140,7 @@ public final class ClaimFriends {
             return;
         }
         data.addFriend(player.getUUID(), profile.getId(), profile.getName());
+        ClaimSync.sendAll(server);
         send(player);
         Claims.tell(player, "message.foundation.claims.friend_added", ChatFormatting.GREEN, profile.getName());
         ServerPlayer friend = server.getPlayerList().getPlayer(profile.getId());

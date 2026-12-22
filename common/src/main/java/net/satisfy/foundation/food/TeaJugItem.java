@@ -55,14 +55,7 @@ public class TeaJugItem extends BlockItem {
                 MutableComponent mutableText = Component.translatable(statusEffectInstance.effect().getDescriptionId());
                 MobEffect statusEffect = statusEffectInstance.effect().getEffect().value();
 
-                statusEffect.createModifiers(statusEffectInstance.effect().getAmplifier(), (holderx, attributeModifierx) -> {
-                    AttributeModifier entityAttributeModifier = new AttributeModifier(
-                            attributeModifierx.id(),
-                            attributeModifierx.amount() * (double) (statusEffectInstance.effect().getAmplifier() + 1),
-                            attributeModifierx.operation()
-                    );
-                    list3.add(new Pair<>(holderx, entityAttributeModifier));
-                });
+                statusEffect.createModifiers(statusEffectInstance.effect().getAmplifier(), (holderx, modifier) -> list3.add(new Pair<>(holderx, modifier)));
 
                 if (statusEffectInstance.effect().getDuration() > 20) {
                     mutableText = Component.translatable(

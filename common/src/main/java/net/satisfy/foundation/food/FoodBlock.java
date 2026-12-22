@@ -46,7 +46,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.Objects;
 
 /**
  * Placeable food (only when sneaking). Each click eats one bite until
@@ -85,7 +84,7 @@ public class FoodBlock extends FacingBlock implements EntityBlock {
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        if (!Objects.requireNonNull(ctx.getPlayer()).isShiftKeyDown()) {
+        if (ctx.getPlayer() != null && !ctx.getPlayer().isShiftKeyDown()) {
             return null;
         }
         return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite()).setValue(ANIMATED, true);

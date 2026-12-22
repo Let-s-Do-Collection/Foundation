@@ -19,11 +19,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 
 import java.util.*;
@@ -34,9 +35,8 @@ import java.util.*;
  */
 public class IngredientEffects {
 
-    private static float saturationModifierOf(FoodProperties base) {
-        if (base.nutrition() <= 0) return 0.0f;
-        return base.saturation() / (base.nutrition() * 2.0f);
+    private static FoodProperties withEffects(FoodProperties base, List<FoodProperties.PossibleEffect> effects) {
+        return new FoodProperties(base.nutrition(), base.saturation(), base.canAlwaysEat(), base.eatSeconds(), base.usingConvertsTo(), List.copyOf(effects));
     }
 
     /** Adds the effect to the stack's food component, skips if that effect type is already on it. */
@@ -47,42 +47,21 @@ public class IngredientEffects {
         for (var e : base.effects()) {
             if (e.effect().getEffect() == target) return;
         }
-        var b = new FoodProperties.Builder().nutrition(base.nutrition()).saturationModifier(saturationModifierOf(base));
-        if (base.canAlwaysEat()) b.alwaysEdible();
-        if (base.eatSeconds() == 0.8f) b.fast();
-        for (var e : base.effects()) b.effect(e.effect(), e.probability());
-        b.effect(effect.getFirst(), effect.getSecond());
-        stack.set(DataComponents.FOOD, b.build());
+        var effects = new ArrayList<>(base.effects());
+        effects.addAll(new FoodProperties.Builder().effect(effect.getFirst(), effect.getSecond()).build().effects());
+        stack.set(DataComponents.FOOD, withEffects(base, effects));
     }
 
-    private static void rebuildWithout(ItemStack stack) {
+    static ItemStack eat(LivingEntity user, Level level, ItemStack stack) {
         var base = stack.get(DataComponents.FOOD);
-        if (base == null) return;
-        var b = new FoodProperties.Builder().nutrition(base.nutrition()).saturationModifier(saturationModifierOf(base));
-        if (base.canAlwaysEat()) b.alwaysEdible();
-        if (base.eatSeconds() == 0.8f) b.fast();
-        for (var e : base.effects()) {
-            if (e.effect().getEffect() != MobEffects.HUNGER) b.effect(e.effect(), e.probability());
-        }
-        stack.set(DataComponents.FOOD, b.build());
-    }
-
-    private static void removeHungerEffect(ItemStack stack) {
-        rebuildWithout(stack);
-    }
-
-    private static void removeRawChickenEffects(ItemStack stack) {
-        if (stack.getItem() != Items.CHICKEN) return;
-        removeHungerEffect(stack);
+        if (base == null) return user.eat(level, stack);
+        return user.eat(level, stack, withEffects(base, base.effects().stream().filter(e -> e.effect().getEffect() != MobEffects.HUNGER).toList()));
     }
 
     /**
-     * Reads all effects of a stack (potion contents or food effects).
-     * Heads up: strips hunger from the stack as a side effect.
+     * Reads all effects of a stack (potion contents or food effects), except hunger.
      */
     public static List<Pair<MobEffectInstance, Float>> getEffects(ItemStack stack) {
-        removeHungerEffect(stack);
-        removeRawChickenEffects(stack);
         var out = Lists.<Pair<MobEffectInstance, Float>>newArrayList();
         if (stack.getItem() instanceof PotionItem) {
             var pc = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
@@ -93,7 +72,9 @@ public class IngredientEffects {
             return out;
         }
         var base = stack.get(DataComponents.FOOD);
-        if (base != null) for (var e : base.effects()) out.add(new Pair<>(e.effect(), e.probability()));
+        if (base != null) for (var e : base.effects()) {
+            if (e.effect().getEffect() != MobEffects.HUNGER) out.add(new Pair<>(e.effect(), e.probability()));
+        }
         return out;
     }
 
@@ -103,11 +84,7 @@ public class IngredientEffects {
         if (pc.hasEffects()) return;
         var base = stack.get(DataComponents.FOOD);
         if (base == null) return;
-        var b = new FoodProperties.Builder().nutrition(base.nutrition()).saturationModifier(saturationModifierOf(base));
-        if (base.canAlwaysEat()) b.alwaysEdible();
-        if (base.eatSeconds() == 0.8f) b.fast();
-        for (var e : base.effects()) b.effect(e.effect(), e.probability());
-        stack.set(DataComponents.FOOD, b.build());
+        stack.set(DataComponents.FOOD, withEffects(base, base.effects()));
     }
 
     /** Serializes one effect incl. chance. */
@@ -152,10 +129,7 @@ public class IngredientEffects {
         for (FoodProperties.PossibleEffect pe : effects) {
             MutableComponent name = Component.translatable(pe.effect().getDescriptionId());
             MobEffect eff = pe.effect().getEffect().value();
-            eff.createModifiers(pe.effect().getAmplifier(), (h, base) -> {
-                AttributeModifier m = new AttributeModifier(base.id(), base.amount() * (double)(pe.effect().getAmplifier() + 1), base.operation());
-                attrs.add(new Pair<>(h, m));
-            });
+            eff.createModifiers(pe.effect().getAmplifier(), (h, modifier) -> attrs.add(new Pair<>(h, modifier)));
             if (pe.effect().getDuration() > 20) {
                 name = Component.translatable("potion.withDuration", name, MobEffectUtil.formatDuration(pe.effect(), pe.probability(), tooltipContext.tickRate()));
             }

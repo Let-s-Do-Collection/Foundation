@@ -20,9 +20,6 @@ public class RecipeUnlockSavedData extends SavedData {
 
     public RecipeUnlockSavedData() {}
 
-    public RecipeUnlockSavedData(CompoundTag compoundTag, HolderLookup.Provider provider) {
-    }
-
     public static RecipeUnlockSavedData fromNbt(CompoundTag tag) {
         RecipeUnlockSavedData data = new RecipeUnlockSavedData();
         CompoundTag playersTag = tag.getCompound("players");
@@ -30,7 +27,10 @@ public class RecipeUnlockSavedData extends SavedData {
             ListTag list = playersTag.getList(key, 8);
             Set<ResourceLocation> recipes = new HashSet<>();
             for (int i = 0; i < list.size(); i++) {
-                recipes.add(ResourceLocation.parse(list.getString(i)));
+                ResourceLocation recipe = ResourceLocation.tryParse(list.getString(i));
+                if (recipe != null) {
+                    recipes.add(recipe);
+                }
             }
             try {
                 UUID uuid = UUID.fromString(key);
@@ -64,7 +64,17 @@ public class RecipeUnlockSavedData extends SavedData {
         setDirty();
     }
 
+    void moveInto(RecipeUnlockSavedData target) {
+        if (playerRecipes.isEmpty()) {
+            return;
+        }
+        playerRecipes.forEach((uuid, recipes) -> target.getPlayerRecipes(uuid).addAll(recipes));
+        playerRecipes.clear();
+        setDirty();
+        target.setDirty();
+    }
+
     public static Factory<RecipeUnlockSavedData> factory() {
-        return new SavedData.Factory<RecipeUnlockSavedData>(RecipeUnlockSavedData::new, RecipeUnlockSavedData::new, DataFixTypes.SAVED_DATA_MAP_DATA);
+        return new SavedData.Factory<RecipeUnlockSavedData>(RecipeUnlockSavedData::new, (tag, provider) -> fromNbt(tag), DataFixTypes.SAVED_DATA_MAP_DATA);
     }
 }

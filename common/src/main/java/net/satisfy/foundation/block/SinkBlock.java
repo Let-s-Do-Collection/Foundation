@@ -126,6 +126,19 @@ public class SinkBlock extends Block implements EntityBlock {
         return shape;
     }
 
+    @Override
+    protected @NotNull BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (direction.getAxis().isVertical()) {
+            DoubleBlocks.scheduleIfOrphaned(state, HALF, level, pos);
+        }
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        DoubleBlocks.removeIfOrphaned(state, HALF, level, pos);
+    }
+
     protected VoxelShape getSinkShape(DoubleBlockHalf half, Direction facing) {
         return half == DoubleBlockHalf.UPPER ? TOP_SHAPES.get(facing) : BOTTOM_SHAPES.get(facing);
     }

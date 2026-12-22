@@ -31,8 +31,15 @@ import java.util.function.Supplier;
  */
 @SuppressWarnings("unused")
 public class BenchBlock extends LineConnectingBlock {
+    private final double seatHeight;
+
     public BenchBlock(Properties settings) {
+        this(settings, 0.1);
+    }
+
+    public BenchBlock(Properties settings, double seatHeight) {
         super(settings);
+        this.seatHeight = seatHeight;
     }
 
     private static final Supplier<VoxelShape> voxelShapeSupplier = () -> {
@@ -54,7 +61,7 @@ public class BenchBlock extends LineConnectingBlock {
 
     @Override
     protected @NotNull ItemInteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
-        return SeatUtil.onUse(level, player, interactionHand, blockHitResult, 0.1);
+        return SeatUtil.onUse(level, player, interactionHand, blockHitResult, seatHeight);
     }
 
     @Override

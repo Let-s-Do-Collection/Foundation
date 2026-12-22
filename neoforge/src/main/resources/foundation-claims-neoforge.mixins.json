@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "package": "net.satisfy.foundation.neoforge.core.mixin.claim",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "mixins": [
+    "FireBlockBurnMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

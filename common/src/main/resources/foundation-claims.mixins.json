@@ -1,0 +1,33 @@
+{
+  "required": false,
+  "package": "net.satisfy.foundation.mixin.claim",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "mixins": [
+    "ArmorStandMixin",
+    "AttachedEntityHurtMixin",
+    "BreakDoorGoalMixin",
+    "BucketItemMixin",
+    "ButtonBlockMixin",
+    "DispenserBlockMixin",
+    "DropperBlockMixin",
+    "EndermanLeaveBlockGoalMixin",
+    "EndermanTakeBlockGoalMixin",
+    "FarmBlockMixin",
+    "FireBlockMixin",
+    "FishingHookMixin",
+    "FlowingFluidMixin",
+    "HopperBlockEntityMixin",
+    "ItemStackMixin",
+    "LevelMixin",
+    "LivingEntityMixin",
+    "NetherPortalBlockMixin",
+    "PistonStructureResolverMixin",
+    "PressurePlateMixin",
+    "ProjectileHitBlockMixin",
+    "ThrownEnderpearlMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

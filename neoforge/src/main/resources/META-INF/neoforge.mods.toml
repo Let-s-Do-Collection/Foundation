@@ -10,6 +10,12 @@ config = "foundation-neoforge.mixins.json"
 config = "foundation-common.mixins.json"
 
 [[mixins]]
+config = "foundation-claims.mixins.json"
+
+[[mixins]]
+config = "foundation-claims-neoforge.mixins.json"
+
+[[mixins]]
 config = "foundation-create.mixins.json"
 
 [[mods]]

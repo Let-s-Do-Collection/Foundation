@@ -141,6 +141,16 @@ public class StorageBlockEntity extends BlockEntity implements Clearable, Implem
     }
 
     @Override
+    public int getMaxStackSize() {
+        return 1;
+    }
+
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return getItem(slot).isEmpty() && (!(getBlockState().getBlock() instanceof StorageBlock storage) || storage.canInsertStack(stack));
+    }
+
+    @Override
     public void setItem(int slot, ItemStack stack) {
         setStack(slot, stack);
     }

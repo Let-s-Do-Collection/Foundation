@@ -68,7 +68,7 @@ public final class SeatUtil {
 
     public static boolean isOccupied(Level world, BlockPos pos) {
         ResourceLocation id = getDimensionTypeId(world);
-        return CHAIRS.containsKey(id) && CHAIRS.get(id).containsKey(pos);
+        return CHAIRS.containsKey(id) && CHAIRS.get(id).containsKey(pos) && !CHAIRS.get(id).get(pos).getFirst().isRemoved();
     }
 
     public static boolean isPlayerSitting(Player player) {

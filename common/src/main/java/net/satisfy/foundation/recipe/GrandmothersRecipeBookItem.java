@@ -1,5 +1,6 @@
 package net.satisfy.foundation.recipe;
 
+import dev.architectury.event.events.common.TickEvent;
 import dev.architectury.platform.Platform;
 import dev.architectury.utils.Env;
 import net.minecraft.ChatFormatting;
@@ -12,7 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -36,6 +37,9 @@ import java.util.*;
  * Unlocks are saved through {@link RecipeUnlockManager}.
  */
 public class GrandmothersRecipeBookItem extends Item {
+    private static final int GLOW_TICKS = 40;
+    private static final Map<UUID, Integer> GLOWING = new HashMap<>();
+
     public GrandmothersRecipeBookItem(Properties properties) {
         super(properties);
     }
@@ -113,7 +117,7 @@ public class GrandmothersRecipeBookItem extends Item {
                                                 new HoverEvent.ItemStackInfo(resultStack)))))
                                 .append(Component.literal("]").withStyle(ChatFormatting.WHITE));
                         serverPlayer.displayClientMessage(message, false);
-                        spawnGoldenParticles(serverPlayer);
+                        GLOWING.put(serverPlayer.getUUID(), GLOW_TICKS);
                         stack.shrink(1);
                         return InteractionResultHolder.success(stack);
                     }
@@ -140,22 +144,21 @@ public class GrandmothersRecipeBookItem extends Item {
         return stack;
     }
 
-    private void spawnGoldenParticles(ServerPlayer serverPlayer) {
-        ServerLevel serverLevel = (ServerLevel) serverPlayer.level();
-        Timer timer = new Timer();
-        timer.scheduleAtFixedRate(new TimerTask() {
-            int ticks = 0;
-            @Override
-            public void run() {
-                if (ticks >= 40) {
-                    timer.cancel();
-                    return;
-                }
-                serverLevel.sendParticles(new DustParticleOptions(new Vector3f(1.0f, 0.84f, 0.0f), 1.0f),
-                        serverPlayer.getX(), serverPlayer.getY() + 1.0, serverPlayer.getZ(),
-                        5, 0.5, 0.5, 0.5, 0.0);
-                ticks++;
+    public static void init() {
+        TickEvent.SERVER_POST.register(GrandmothersRecipeBookItem::tickParticles);
+    }
+
+    private static void tickParticles(MinecraftServer server) {
+        GLOWING.entrySet().removeIf(entry -> {
+            ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
+            if (player == null) {
+                return true;
             }
-        }, 0, 50);
+            player.serverLevel().sendParticles(new DustParticleOptions(new Vector3f(1.0f, 0.84f, 0.0f), 1.0f),
+                    player.getX(), player.getY() + 1.0, player.getZ(),
+                    5, 0.5, 0.5, 0.5, 0.0);
+            entry.setValue(entry.getValue() - 1);
+            return entry.getValue() <= 0;
+        });
     }
 }

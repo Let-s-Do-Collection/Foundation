@@ -1,5 +1,6 @@
 package net.satisfy.foundation.recipe;
 
+import dev.architectury.event.events.common.LifecycleEvent;
 import dev.architectury.event.events.common.PlayerEvent;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.platform.Platform;
@@ -44,6 +45,7 @@ public final class RecipeUnlockSync {
         } else {
             NetworkManager.registerS2CPayloadType(Payload.TYPE, Payload.CODEC);
         }
+        LifecycleEvent.SERVER_STARTED.register(RecipeUnlockManager::mergeDimensions);
         PlayerEvent.PLAYER_JOIN.register(player -> send(player, RecipeUnlockManager.loadUnlockedRecipes(player)));
     }
 

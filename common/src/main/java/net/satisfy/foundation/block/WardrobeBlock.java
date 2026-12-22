@@ -1,5 +1,9 @@
 package net.satisfy.foundation.block;
 
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.util.RandomSource;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Containers;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -120,7 +124,7 @@ public class WardrobeBlock extends HorizontalDirectionalBlock implements EntityB
             for (int slot = 0; slot < wardrobe.getInventory().size(); slot++) {
                 ItemStack stored = wardrobe.getItem(slot);
                 if (!stored.isEmpty()) {
-                    player.addItem(stored.copy());
+                    give(player, stored.copy());
                     wardrobe.setStack(slot, ItemStack.EMPTY);
                     return InteractionResult.CONSUME;
                 }
@@ -150,9 +154,36 @@ public class WardrobeBlock extends HorizontalDirectionalBlock implements EntityB
         wardrobe.setStack(slot, stack.copyWithCount(1));
         stack.shrink(1);
         if (!existing.isEmpty()) {
-            player.addItem(existing);
+            give(player, existing);
         }
         return ItemInteractionResult.CONSUME;
+    }
+
+    @Override
+    protected @NotNull BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (direction.getAxis().isVertical()) {
+            DoubleBlocks.scheduleIfOrphaned(state, HALF, level, pos);
+        }
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        DoubleBlocks.removeIfOrphaned(state, HALF, level, pos);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof WardrobeBlockEntity wardrobe) {
+            Containers.dropContents(level, pos, wardrobe);
+        }
+        super.onRemove(state, level, pos, newState, moved);
+    }
+
+    private static void give(Player player, ItemStack stack) {
+        if (!player.getInventory().add(stack)) {
+            player.drop(stack, false);
+        }
     }
 
     private static BlockPos basePos(BlockState state, BlockPos pos) {

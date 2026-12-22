@@ -136,6 +136,10 @@ public class ChairEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
+        if (!level().isClientSide && tickCount > 1 && getPassengers().isEmpty()) {
+            discard();
+            return;
+        }
         if (!seatPosInit) {
             this.seatPos = this.blockPosition();
             this.seatPosInit = true;

@@ -32,14 +32,23 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.vehicle.ContainerEntity;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.ArmorStandItem;
 import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.FireChargeItem;
+import net.minecraft.world.item.FlintAndSteelItem;
+import net.minecraft.world.item.HangingEntityItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.CandleBlock;
+import net.minecraft.world.level.block.CandleCakeBlock;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -202,6 +211,32 @@ public final class ClaimProtection {
 
     public static boolean bucketDenied(Player player, Level level, BlockPos pos) {
         return wildDenied(player, level, pos) || PlatformHelper.claimProtectBlocks() && denied(player, level, pos, Claim.Rule.BUILD);
+    }
+
+    public static boolean editDenied(Player player, BlockPos pos) {
+        Level level = player.level();
+        if (publicUse(level, pos)) {
+            return false;
+        }
+        return wildDenied(player, level, pos) || PlatformHelper.claimProtectInteractions() && denied(player, level, pos, Claim.Rule.USE);
+    }
+
+    public static boolean placeDenied(UseOnContext context) {
+        Player player = context.getPlayer();
+        Level level = context.getLevel();
+        if (player == null || level.isClientSide()) {
+            return false;
+        }
+        Item item = context.getItemInHand().getItem();
+        boolean fire = item instanceof FlintAndSteelItem || item instanceof FireChargeItem;
+        if (!fire && !(item instanceof ArmorStandItem) && !(item instanceof HangingEntityItem) && !(item instanceof SpawnEggItem)) {
+            return false;
+        }
+        BlockState clicked = level.getBlockState(context.getClickedPos());
+        if (fire && (CampfireBlock.canLight(clicked) || CandleBlock.canLight(clicked) || CandleCakeBlock.canLight(clicked))) {
+            return false;
+        }
+        return bucketDenied(player, level, context.getClickedPos().relative(context.getClickedFace()));
     }
 
     public static boolean portalDenied(ServerLevel level, BlockPos pos, Entity entity) {

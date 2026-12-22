@@ -5,6 +5,9 @@
     "minecraft:firework_rocket",
     "minecraft:map",
     "minecraft:filled_map",
-    "lilis_little_map:parchment_map"
+    {
+      "id": "lilis_little_map:parchment_map",
+      "required": false
+    }
   ]
 }

@@ -1,5 +1,6 @@
 package net.satisfy.foundation.text;
 
+import net.satisfy.foundation.claim.ClaimProtection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -60,7 +61,7 @@ public record SetTextPacket(BlockPos pos, List<String> texts) implements CustomP
         Level level = player.level();
         if (level.isLoaded(msg.pos) && player.distanceToSqr(msg.pos.getCenter()) <= MAX_EDIT_DISTANCE_SQR) {
             BlockEntity entity = level.getBlockEntity(msg.pos);
-            if (entity instanceof TextEditableBlockEntity editable) {
+            if (entity instanceof TextEditableBlockEntity editable && !ClaimProtection.editDenied(player, msg.pos)) {
                 int maxLines = editable.getTextLineCount();
                 for (int i = 0; i < Math.min(msg.texts.size(), maxLines); i++) {
                     editable.setText(i, Component.literal(msg.texts.get(i)));

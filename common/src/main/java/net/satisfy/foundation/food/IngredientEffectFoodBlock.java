@@ -87,7 +87,7 @@ public abstract class IngredientEffectFoodBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        if (!Objects.requireNonNull(ctx.getPlayer()).isShiftKeyDown()) {
+        if (ctx.getPlayer() != null && !ctx.getPlayer().isShiftKeyDown()) {
             return null;
         }
 
@@ -147,7 +147,9 @@ public abstract class IngredientEffectFoodBlock extends BaseEntityBlock {
         }
 
         for (Pair<MobEffectInstance, Float> effect : storedEffects) {
-            player.addEffect(effect.getFirst());
+            if (!world.isClientSide() && world.getRandom().nextFloat() < effect.getSecond()) {
+                player.addEffect(new MobEffectInstance(effect.getFirst()));
+            }
         }
 
         return InteractionResult.SUCCESS;

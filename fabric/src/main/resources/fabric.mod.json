@@ -28,7 +28,9 @@
   },
   "mixins": [
     "foundation-fabric.mixins.json",
-    "foundation-common.mixins.json"
+    "foundation-common.mixins.json",
+    "foundation-claims.mixins.json",
+    "foundation-claims-fabric.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.16.14",

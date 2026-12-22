@@ -1,5 +1,6 @@
 package net.satisfy.foundation.recipe;
 
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -44,17 +45,30 @@ public class RecipeUnlockManager {
     }
 
     public static void saveUnlockedRecipes(ServerPlayer player, Set<ResourceLocation> recipes) {
-        ServerLevel level = (ServerLevel) player.getCommandSenderWorld();
-        RecipeUnlockSavedData data = level.getDataStorage()
-                        .computeIfAbsent(RecipeUnlockSavedData.factory(), RecipeUnlockSavedData.DATA_NAME);
+        RecipeUnlockSavedData data = data(player.server);
         data.setPlayerRecipes(player.getUUID(), recipes);
         RecipeUnlockSync.send(player, recipes);
     }
 
     public static Set<ResourceLocation> loadUnlockedRecipes(ServerPlayer player) {
-        ServerLevel level = (ServerLevel) player.getCommandSenderWorld();
-        RecipeUnlockSavedData data = level.getDataStorage()
-                .computeIfAbsent(RecipeUnlockSavedData.factory(), RecipeUnlockSavedData.DATA_NAME);
+        RecipeUnlockSavedData data = data(player.server);
         return data.getPlayerRecipes(player.getUUID());
+    }
+
+    private static RecipeUnlockSavedData data(MinecraftServer server) {
+        return server.overworld().getDataStorage().computeIfAbsent(RecipeUnlockSavedData.factory(), RecipeUnlockSavedData.DATA_NAME);
+    }
+
+    static void mergeDimensions(MinecraftServer server) {
+        RecipeUnlockSavedData target = data(server);
+        for (ServerLevel level : server.getAllLevels()) {
+            if (level == server.overworld()) {
+                continue;
+            }
+            RecipeUnlockSavedData old = level.getDataStorage().get(RecipeUnlockSavedData.factory(), RecipeUnlockSavedData.DATA_NAME);
+            if (old != null) {
+                old.moveInto(target);
+            }
+        }
     }
 }
