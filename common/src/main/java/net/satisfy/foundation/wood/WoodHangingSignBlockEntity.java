@@ -13,11 +13,12 @@ public class WoodHangingSignBlockEntity extends HangingSignBlockEntity {
     public WoodHangingSignBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(pos, state);
         this.type = type;
+        this.setBlockState(state);
     }
 
     @Override
     public @NotNull BlockEntityType<?> getType() {
-        return type;
+        return type == null ? super.getType() : type;
     }
 
     @Override

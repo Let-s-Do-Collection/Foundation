@@ -1,3 +1,10 @@
+[1.1.4]
+
+**Fixed**
+* No more crash when placing hanging signs with Lithium installed
+
+***
+
 [1.1.3]
 
 **Added**
