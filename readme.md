@@ -1,4 +1,6 @@
-![Foundation](https://lets-do.ch/assets/mod-logos/foundation.webp?v=3)
+<p align="center">
+  <img src="https://lets-do.ch/assets/mod-logos/foundation.webp?v=3" width="500" alt="Foundation">
+</p>
 
 <br>
 
@@ -44,7 +46,7 @@ Every Let's Do mod brings Foundation with it. You do not need to download it sep
 <br>
 
 <a href="https://lets-do.ch/mods/">
-  <img src="https://github.com/Let-s-Do-Collection/Let-s-Do-Collection/raw/main/LOGO.png?raw=true" width="350" alt="The Let’s Do Collection">
+  <img src="https://lets-do.ch/assets/mod-logos/the_lets_do_collection.webp" width="350" alt="The Let’s Do Collection">
 </a>
 
 <br>
