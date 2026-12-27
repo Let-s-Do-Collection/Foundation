@@ -9,6 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
+import net.satisfy.foundation.Foundation;
 import net.satisfy.foundation.recipe.book.StationRecipeBookMenu;
 
 /**
@@ -21,6 +22,14 @@ public abstract class StationRecipeBookScreen<M extends AbstractContainerMenu & 
             ResourceLocation.withDefaultNamespace("recipe_book/button"),
             ResourceLocation.withDefaultNamespace("recipe_book/button_highlighted"));
 
+    protected static final WidgetSprites BOOK_BUTTON_SPRITES = new WidgetSprites(
+            Foundation.identifier("recipe_book/button"),
+            Foundation.identifier("recipe_book/button_highlighted"));
+
+    protected static final WidgetSprites OPEN_BOOK_BUTTON_SPRITES = new WidgetSprites(
+            Foundation.identifier("recipe_book/button_open"),
+            Foundation.identifier("recipe_book/button_open_highlighted"));
+
     protected final StationRecipeBook recipeBook = new StationRecipeBook();
     private ImageButton recipeBookButton;
 
@@ -31,13 +40,22 @@ public abstract class StationRecipeBookScreen<M extends AbstractContainerMenu & 
     @Override
     protected void init() {
         super.init();
+        recipeBook.setStyle(recipeBookStyle());
         recipeBook.init(width, height, minecraft, menu);
         leftPos = recipeBook.updateScreenPosition(width, imageWidth);
-        recipeBookButton = addRenderableWidget(new ImageButton(leftPos + recipeBookButtonX(), topPos + recipeBookButtonY(), 20, 18, BUTTON_SPRITES, button -> {
+        recipeBookButton = addRenderableWidget(new ImageButton(leftPos + recipeBookButtonX(), topPos + recipeBookButtonY(), 20, 18, recipeBookButtonSprites(), button -> {
             recipeBook.toggle();
             leftPos = recipeBook.updateScreenPosition(width, imageWidth);
             button.setPosition(leftPos + recipeBookButtonX(), topPos + recipeBookButtonY());
-        }));
+        }) {
+            @Override
+            public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+                WidgetSprites current = recipeBook.isOpen() ? openRecipeBookButtonSprites() : sprites;
+                boolean highlighted = isHovered() || isFocused() && minecraft.getLastInputType().isKeyboard();
+                int outset = highlighted && current == OPEN_BOOK_BUTTON_SPRITES ? 1 : 0;
+                graphics.blitSprite(current.get(isActive(), highlighted), getX() - outset, getY() - outset, width + 2 * outset, height + 2 * outset);
+            }
+        });
     }
 
     /** Button position relative to the screen, vanilla crafting table spot by default. */
@@ -47,6 +65,19 @@ public abstract class StationRecipeBookScreen<M extends AbstractContainerMenu & 
 
     protected int recipeBookButtonY() {
         return imageHeight / 2 - 49;
+    }
+
+    protected WidgetSprites recipeBookButtonSprites() {
+        return BUTTON_SPRITES;
+    }
+
+    protected WidgetSprites openRecipeBookButtonSprites() {
+        WidgetSprites closed = recipeBookButtonSprites();
+        return closed == BOOK_BUTTON_SPRITES ? OPEN_BOOK_BUTTON_SPRITES : closed;
+    }
+
+    protected RecipeBookStyle recipeBookStyle() {
+        return RecipeBookStyle.VANILLA;
     }
 
     @Override
@@ -71,6 +102,11 @@ public abstract class StationRecipeBookScreen<M extends AbstractContainerMenu & 
             return true;
         }
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        return recipeBook.mouseScrolled(mouseX, mouseY, scrollY) || super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
     @Override

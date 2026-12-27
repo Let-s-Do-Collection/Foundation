@@ -1,3 +1,15 @@
+[1.1.5]
+
+**Added**
+* The recipe book search now also finds recipes by their ingredients
+* Scroll through the pages of the recipe book with the mouse wheel
+* The recipe book tells you when no recipes were found
+
+**Fixed**
+* Claim settings now have proper names and descriptions in the config screen
+
+***
+
 [1.1.4]
 
 **Fixed**

@@ -15,6 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.Entity;
@@ -75,6 +76,7 @@ public final class BlockInfoOverlay {
     private static long noticeStart;
     private static Component screenNoticeTitle;
     private static List<Component> screenNoticeLines = List.of();
+    private static List<ItemStack> screenNoticeIcons = List.of();
     private static long screenNoticeSeen;
     private static List<InfoSection> tutorialSections = List.of();
     private static float tutorialAlpha;
@@ -113,14 +115,20 @@ public final class BlockInfoOverlay {
 
     /** Positions returned here always get a panel, even when not looked at. */
     public static void showScreenNotice(Component title, List<Component> lines) {
+        showScreenNotice(title, lines, List.of());
+    }
+
+    public static void showScreenNotice(Component title, List<Component> lines, List<ItemStack> icons) {
         screenNoticeTitle = title;
         screenNoticeLines = List.copyOf(lines);
+        screenNoticeIcons = List.copyOf(icons);
         screenNoticeSeen = System.currentTimeMillis();
     }
 
     public static void clearScreenNotice() {
         screenNoticeTitle = null;
         screenNoticeLines = List.of();
+        screenNoticeIcons = List.of();
     }
 
     public static void registerTracker(Supplier<Collection<BlockPos>> tracker) {
@@ -197,7 +205,7 @@ public final class BlockInfoOverlay {
             clearScreenNotice();
             return SCREEN_NOTICE_TOP;
         }
-        List<InfoSection> sections = List.of(screenNoticeLines.isEmpty() ? InfoSection.title(screenNoticeTitle) : InfoSection.lines(screenNoticeTitle, screenNoticeLines));
+        List<InfoSection> sections = List.of(InfoSection.icons(screenNoticeTitle, screenNoticeIcons, InfoSection.ROW_COLUMNS).withLines(screenNoticeLines).withDecorations());
         float alpha = Mth.clamp((NOTICE_DURATION - elapsed) / (float) NOTICE_FADE, 0.0F, 1.0F);
         return drawScreenPanel(graphics, minecraft, sections, alpha, SCREEN_NOTICE_TOP) + PANEL_GAP + 4;
     }

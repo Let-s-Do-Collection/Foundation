@@ -15,6 +15,9 @@ public class FoundationFabricConfig implements ConfigData {
     @ConfigEntry.Gui.CollapsibleObject
     public InfoTooltipSettings infoTooltips = new InfoTooltipSettings();
 
+    @ConfigEntry.Gui.CollapsibleObject
+    public MiscSettings misc = new MiscSettings();
+
     public static class ClaimsSettings {
         @ConfigEntry.Gui.Tooltip
         public boolean enableClaims = false;
@@ -127,5 +130,10 @@ public class FoundationFabricConfig implements ConfigData {
 
         @ConfigEntry.Gui.Tooltip
         public boolean showToyBrickInfo = true;
+    }
+
+    public static class MiscSettings {
+        @ConfigEntry.Gui.Tooltip
+        public boolean enableDetailedTextures = true;
     }
 }

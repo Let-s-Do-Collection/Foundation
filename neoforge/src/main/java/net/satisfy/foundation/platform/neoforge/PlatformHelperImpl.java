@@ -172,4 +172,8 @@ public class PlatformHelperImpl extends PlatformHelper {
     public static int grantedLimit(ServerPlayer player, String key) {
         return NeoForgePermissions.value(player, "claims." + key);
     }
+
+    public static boolean enableDetailedTextures() {
+        return FoundationNeoForgeConfig.enableDetailedTextures;
+    }
 }

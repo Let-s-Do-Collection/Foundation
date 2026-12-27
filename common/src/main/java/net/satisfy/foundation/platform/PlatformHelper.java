@@ -208,4 +208,9 @@ public class PlatformHelper {
     public static int grantedLimit(ServerPlayer player, String key) {
         throw new AssertionError();
     }
+
+    @ExpectPlatform
+    public static boolean enableDetailedTextures() {
+        throw new AssertionError();
+    }
 }

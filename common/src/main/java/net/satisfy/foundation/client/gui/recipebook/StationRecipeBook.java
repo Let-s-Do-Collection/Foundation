@@ -6,8 +6,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
@@ -24,6 +26,7 @@ import net.satisfy.foundation.recipe.book.StationRecipeBookMenu;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -32,32 +35,23 @@ import java.util.Map;
 
 /**
  * Vanilla styled recipe book panel for station menus implementing {@link StationRecipeBookMenu}.
- * Uses the vanilla recipe book textures. {@link StationRecipeBookScreen} wires it up,
+ * Looks like the vanilla recipe book unless another {@link RecipeBookStyle} is set. {@link StationRecipeBookScreen} wires it up,
  * custom screens can forward the calls themselves.
  */
 public class StationRecipeBook {
     public static final int WIDTH = 147;
     public static final int HEIGHT = 166;
-    private static final ResourceLocation TEXTURE = ResourceLocation.withDefaultNamespace("textures/gui/recipe_book.png");
-    private static final ResourceLocation SLOT_CRAFTABLE = ResourceLocation.withDefaultNamespace("recipe_book/slot_craftable");
-    private static final ResourceLocation SLOT_UNCRAFTABLE = ResourceLocation.withDefaultNamespace("recipe_book/slot_uncraftable");
-    private static final ResourceLocation PAGE_FORWARD = ResourceLocation.withDefaultNamespace("recipe_book/page_forward");
-    private static final ResourceLocation PAGE_FORWARD_HIGHLIGHTED = ResourceLocation.withDefaultNamespace("recipe_book/page_forward_highlighted");
-    private static final ResourceLocation PAGE_BACKWARD = ResourceLocation.withDefaultNamespace("recipe_book/page_backward");
-    private static final ResourceLocation PAGE_BACKWARD_HIGHLIGHTED = ResourceLocation.withDefaultNamespace("recipe_book/page_backward_highlighted");
-    private static final ResourceLocation TAB = ResourceLocation.withDefaultNamespace("recipe_book/tab");
-    private static final ResourceLocation TAB_SELECTED = ResourceLocation.withDefaultNamespace("recipe_book/tab_selected");
-    private static final ResourceLocation FILTER_ENABLED = ResourceLocation.withDefaultNamespace("recipe_book/filter_enabled");
-    private static final ResourceLocation FILTER_DISABLED = ResourceLocation.withDefaultNamespace("recipe_book/filter_disabled");
-    private static final ResourceLocation FILTER_ENABLED_HIGHLIGHTED = ResourceLocation.withDefaultNamespace("recipe_book/filter_enabled_highlighted");
-    private static final ResourceLocation FILTER_DISABLED_HIGHLIGHTED = ResourceLocation.withDefaultNamespace("recipe_book/filter_disabled_highlighted");
     private static final Component SEARCH_HINT = Component.translatable("gui.recipebook.search_hint");
     private static final Component ONLY_CRAFTABLE = Component.translatable("gui.recipebook.toggleRecipes.craftable");
     private static final Component INGREDIENTS = Component.translatable("gui.foundation.recipe_book.ingredients");
+    private static final Component NO_RECIPES = Component.translatable("gui.foundation.recipe_book.no_recipes");
     private static final Component ALL_RECIPES = Component.translatable("gui.recipebook.toggleRecipes.all");
     private static final int COLUMNS = 5;
     private static final int ROWS = 4;
     private static final int BUTTON_SIZE = 25;
+    private static final int GRID_CENTER_X = 73;
+    private static final int GRID_CENTER_Y = 76;
+    private static final int GRID_TEXT_WIDTH = 115;
 
     // static so it stays open/filtered between screens, like vanilla does per session
     private static boolean open;
@@ -67,6 +61,7 @@ public class StationRecipeBook {
     private AbstractContainerMenu menu;
     private StationRecipeBookMenu book;
     private EditBox searchBox;
+    private RecipeBookStyle style = RecipeBookStyle.VANILLA;
     private int x;
     private int y;
     private int page;
@@ -84,6 +79,10 @@ public class StationRecipeBook {
     private record Entry(RecipeHolder<?> recipe, ItemStack result, boolean placeable, boolean craftable) {
     }
 
+    public void setStyle(RecipeBookStyle style) {
+        this.style = style;
+    }
+
     public <M extends AbstractContainerMenu & StationRecipeBookMenu> void init(int screenWidth, int screenHeight, Minecraft minecraft, M menu) {
         this.minecraft = minecraft;
         this.menu = menu;
@@ -92,11 +91,13 @@ public class StationRecipeBook {
         this.x = (screenWidth - 147) / 2 - (widthTooNarrow ? 0 : 86);
         this.y = (screenHeight - 166) / 2;
         String search = searchBox != null ? searchBox.getValue() : "";
-        this.searchBox = new EditBox(minecraft.font, x + 25, y + 13, 81, 14, SEARCH_HINT);
+        RecipeBookStyle.Area searchText = style.searchText();
+        this.searchBox = new EditBox(minecraft.font, x + searchText.x(), y + searchText.y(), searchText.width(), searchText.height(), SEARCH_HINT);
+        this.searchBox.setBordered(!style.paper());
         this.searchBox.setMaxLength(50);
         this.searchBox.setVisible(true);
-        this.searchBox.setTextColor(0xFFFFFF);
-        this.searchBox.setHint(SEARCH_HINT);
+        this.searchBox.setTextColor(style.searchColor());
+        this.searchBox.setHint(SEARCH_HINT.copy().withColor(style.searchHintColor()));
         this.searchBox.setValue(search);
         refresh();
     }
@@ -114,7 +115,7 @@ public class StationRecipeBook {
 
     /** New leftPos of the container screen, shifted right while the book is open. */
     public int updateScreenPosition(int screenWidth, int imageWidth) {
-        return open && !widthTooNarrow ? 177 + (screenWidth - imageWidth - 200) / 2 : (screenWidth - imageWidth) / 2;
+        return open && !widthTooNarrow ? 177 + style.screenGap() + (screenWidth - imageWidth - 200) / 2 : (screenWidth - imageWidth) / 2;
     }
 
     /** Call every tick, rebuilds the list when the inventory or the inputs changed. */
@@ -135,7 +136,7 @@ public class StationRecipeBook {
                 continue;
             }
             ItemStack result = recipe.value().getResultItem(minecraft.level.registryAccess());
-            if (!query.isEmpty() && !result.getHoverName().getString().toLowerCase(Locale.ROOT).contains(query)) {
+            if (!query.isEmpty() && !matches(recipe, result, query)) {
                 continue;
             }
             boolean placeable = RecipePlacer.canCraft(minecraft.player.getInventory(), menu, book.recipeBookPlacementSlots(recipe), book.recipeBookPlacementIngredients(recipe));
@@ -147,6 +148,27 @@ public class StationRecipeBook {
         }
         entries.sort(Comparator.comparing((Entry entry) -> !entry.craftable).thenComparing(entry -> entry.result.getHoverName().getString()));
         page = Mth.clamp(page, 0, pageCount() - 1);
+    }
+
+    private boolean matches(RecipeHolder<?> recipe, ItemStack result, String query) {
+        return nameContains(result, query)
+                || anyContains(book.recipeBookPlacementIngredients(recipe), query)
+                || anyContains(book.recipeBookExtraGhosts(recipe).values(), query);
+    }
+
+    private static boolean anyContains(Collection<Ingredient> ingredients, String query) {
+        for (Ingredient ingredient : ingredients) {
+            for (ItemStack stack : ingredient.getItems()) {
+                if (nameContains(stack, query)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean nameContains(ItemStack stack, String query) {
+        return stack.getHoverName().getString().toLowerCase(Locale.ROOT).contains(query);
     }
 
     private List<RecipeHolder<?>> recipes() {
@@ -172,7 +194,7 @@ public class StationRecipeBook {
     }
 
     private int tabY(int index) {
-        return y + 3 + 27 * index;
+        return y + style.tabTop() + 27 * index;
     }
 
     private int pageCount() {
@@ -188,43 +210,77 @@ public class StationRecipeBook {
         if (hasTabs()) {
             List<RecipeType<?>> types = book.recipeBookTypes();
             for (int i = 0; i < types.size(); i++) {
-                boolean selected = i == tab;
-                int tx = selected ? x - 32 : x - 30;
-                graphics.blitSprite(selected ? TAB_SELECTED : TAB, tx, tabY(i), 35, 27);
-                graphics.renderFakeItem(tabIcon(types.get(i)), tx + 9 + (selected ? -2 : 0), tabY(i) + 5);
+                if (i != tab || !style.paper()) {
+                    renderTab(graphics, types.get(i), i, mouseX, mouseY);
+                }
             }
         }
-        graphics.blit(TEXTURE, x, y, 1, 1, WIDTH, HEIGHT);
-        searchBox.render(graphics, mouseX, mouseY, partialTick);
+        style.renderPanel(graphics, x, y);
+        if (hasTabs() && style.paper()) {
+            renderTab(graphics, book.recipeBookTypes().get(tab), tab, mouseX, mouseY);
+        }
+        searchBox.render(style.paper() ? new PaperTextGraphics(minecraft, graphics, style.pageColor()) : graphics, mouseX, mouseY, partialTick);
 
-        boolean filterHovered = isOver(mouseX, mouseY, x + 110, y + 12, 26, 16);
-        ResourceLocation filter = onlyCraftable
-                ? (filterHovered ? FILTER_ENABLED_HIGHLIGHTED : FILTER_ENABLED)
-                : (filterHovered ? FILTER_DISABLED_HIGHLIGHTED : FILTER_DISABLED);
-        graphics.blitSprite(filter, x + 110, y + 12, 26, 16);
+        renderButton(graphics, onlyCraftable ? "filter_enabled" : "filter_disabled", style.filter(), mouseX, mouseY);
 
+        if (entries.isEmpty()) {
+            renderEmptyText(graphics);
+        }
         int start = page * COLUMNS * ROWS;
+        int hovered = style.paper() ? hoveredButton(mouseX, mouseY) : -1;
         for (int i = 0; i < COLUMNS * ROWS && start + i < entries.size(); i++) {
             Entry entry = entries.get(start + i);
+            boolean highlighted = start + i == hovered;
             int bx = buttonX(i);
             int by = buttonY(i);
-            graphics.blitSprite(entry.craftable ? SLOT_CRAFTABLE : SLOT_UNCRAFTABLE, bx, by, BUTTON_SIZE, BUTTON_SIZE);
+            graphics.blitSprite(style.sprite((entry.craftable ? "slot_craftable" : "slot_uncraftable") + (highlighted ? "_highlighted" : "")), bx, by, BUTTON_SIZE, BUTTON_SIZE);
             graphics.renderFakeItem(entry.result, bx + 4, by + 4);
+            if (!entry.craftable) {
+                style.renderUncraftableFade(graphics, bx + 4, by + 4, highlighted);
+            }
             graphics.renderItemDecorations(minecraft.font, entry.result, bx + 4, by + 4);
         }
 
         if (pageCount() > 1) {
             Component text = Component.literal((page + 1) + "/" + pageCount());
             int textWidth = minecraft.font.width(text);
-            graphics.drawString(minecraft.font, text, x + 73 - textWidth / 2, y + 141, -1, false);
-            if (page > 0) {
-                graphics.blitSprite(isOver(mouseX, mouseY, x + 38, y + 137, 12, 17) ? PAGE_BACKWARD_HIGHLIGHTED : PAGE_BACKWARD, x + 38, y + 137, 12, 17);
-            }
-            if (page < pageCount() - 1) {
-                graphics.blitSprite(isOver(mouseX, mouseY, x + 93, y + 137, 12, 17) ? PAGE_FORWARD_HIGHLIGHTED : PAGE_FORWARD, x + 93, y + 137, 12, 17);
-            }
+            graphics.drawString(minecraft.font, text, x + GRID_CENTER_X - textWidth / 2, y + style.pageTextY(), style.pageColor(), false);
+            renderPageButton(graphics, "page_backward", style.pageBackward(), page > 0, mouseX, mouseY);
+            renderPageButton(graphics, "page_forward", style.pageForward(), page < pageCount() - 1, mouseX, mouseY);
         }
         graphics.pose().popPose();
+    }
+
+    private void renderTab(GuiGraphics graphics, RecipeType<?> type, int index, int mouseX, int mouseY) {
+        boolean selected = index == tab;
+        String sprite = selected ? "tab_selected" : style.paper() && isOverTab(mouseX, mouseY, index) ? "tab_highlighted" : "tab";
+        style.renderSprite(graphics, sprite, style.tab(selected), x, tabY(index));
+        graphics.renderFakeItem(tabIcon(type), x + style.tabIconX(selected), tabY(index) + style.tabIconY());
+    }
+
+    private boolean isOverTab(double mouseX, double mouseY, int index) {
+        return style.tab(index == tab).contains(mouseX, mouseY, x, tabY(index));
+    }
+
+    private void renderEmptyText(GuiGraphics graphics) {
+        List<FormattedCharSequence> lines = minecraft.font.split(NO_RECIPES, GRID_TEXT_WIDTH);
+        int lineY = y + GRID_CENTER_Y - lines.size() * minecraft.font.lineHeight / 2;
+        for (FormattedCharSequence line : lines) {
+            graphics.drawString(minecraft.font, line, x + GRID_CENTER_X - minecraft.font.width(line) / 2, lineY, style.searchHintColor(), false);
+            lineY += minecraft.font.lineHeight;
+        }
+    }
+
+    private void renderPageButton(GuiGraphics graphics, String sprite, RecipeBookStyle.Area area, boolean active, int mouseX, int mouseY) {
+        if (active) {
+            renderButton(graphics, sprite, area, mouseX, mouseY);
+        } else if (style.paper()) {
+            style.renderSprite(graphics, sprite + "_disabled", area, x, y);
+        }
+    }
+
+    private void renderButton(GuiGraphics graphics, String sprite, RecipeBookStyle.Area area, int mouseX, int mouseY) {
+        style.renderSprite(graphics, area.contains(mouseX, mouseY, x, y) ? sprite + "_highlighted" : sprite, area, x, y);
     }
 
     public void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
@@ -234,7 +290,7 @@ public class StationRecipeBook {
         if (!open) {
             return;
         }
-        if (isOver(mouseX, mouseY, x + 110, y + 12, 26, 16)) {
+        if (style.filter().contains(mouseX, mouseY, x, y)) {
             graphics.renderTooltip(minecraft.font, onlyCraftable ? ONLY_CRAFTABLE : ALL_RECIPES, mouseX, mouseY);
             return;
         }
@@ -242,7 +298,7 @@ public class StationRecipeBook {
             List<RecipeType<?>> types = book.recipeBookTypes();
             for (int i = 0; i < types.size(); i++) {
                 Component name = book.recipeBookTabName(types.get(i));
-                if (name != null && isOver(mouseX, mouseY, x - 30, tabY(i), 35, 27)) {
+                if (name != null && isOverTab(mouseX, mouseY, i)) {
                     graphics.renderTooltip(minecraft.font, name, mouseX, mouseY);
                     return;
                 }
@@ -362,41 +418,46 @@ public class StationRecipeBook {
         if (!open || minecraft.player.isSpectator()) {
             return false;
         }
-        if (searchBox.mouseClicked(mouseX, mouseY, button)) {
+        if (searchBox.mouseClicked(mouseX, mouseY, button) || style.searchField().contains(mouseX, mouseY, x, y)) {
             searchBox.setFocused(true);
             return true;
         }
         searchBox.setFocused(false);
         if (hasTabs()) {
             for (int i = 0; i < book.recipeBookTypes().size(); i++) {
-                if (isOver(mouseX, mouseY, x - 30, tabY(i), 35, 27)) {
+                if (isOverTab(mouseX, mouseY, i)) {
                     if (tab != i) {
                         tab = i;
                         page = 0;
                         ghost = null;
                         refresh();
+                        playClick();
                     }
                     return true;
                 }
             }
         }
-        if (isOver(mouseX, mouseY, x + 110, y + 12, 26, 16)) {
+        if (style.filter().contains(mouseX, mouseY, x, y)) {
             onlyCraftable = !onlyCraftable;
             page = 0;
             refresh();
+            playClick();
             return true;
         }
-        if (pageCount() > 1 && page > 0 && isOver(mouseX, mouseY, x + 38, y + 137, 12, 17)) {
+        if (pageCount() > 1 && page > 0 && style.pageBackward().contains(mouseX, mouseY, x, y)) {
             page--;
+            playClick();
             return true;
         }
-        if (pageCount() > 1 && page < pageCount() - 1 && isOver(mouseX, mouseY, x + 93, y + 137, 12, 17)) {
+        if (pageCount() > 1 && page < pageCount() - 1 && style.pageForward().contains(mouseX, mouseY, x, y)) {
             page++;
+            playClick();
             return true;
         }
         int hovered = hoveredButton(mouseX, mouseY);
         if (hovered >= 0) {
             Entry entry = entries.get(hovered);
+            playClick();
             if (entry.placeable) {
                 ghost = null;
                 NetworkManager.sendToServer(new PlaceRecipePacket(menu.containerId, entry.recipe.id(), Screen.hasShiftDown()));
@@ -406,6 +467,18 @@ public class StationRecipeBook {
             return true;
         }
         return isMouseOver(mouseX, mouseY);
+    }
+
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
+        if (!isMouseOver(mouseX, mouseY)) {
+            return false;
+        }
+        page = Mth.clamp(page - (int) Math.signum(scrollY), 0, pageCount() - 1);
+        return true;
+    }
+
+    private void playClick() {
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
     }
 
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
@@ -440,7 +513,7 @@ public class StationRecipeBook {
         if (open && hasTabs() && isOver(mouseX, mouseY, x - 32, tabY(0), 35, 27 * book.recipeBookTypes().size())) {
             return true;
         }
-        return open && isOver(mouseX, mouseY, x, y, WIDTH, HEIGHT);
+        return open && style.bounds().contains(mouseX, mouseY, x, y);
     }
 
     /** Drops the ghost, call when the player clicks a slot. */

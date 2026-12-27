@@ -45,6 +45,7 @@ public class FoundationNeoForgeConfig {
     public static final ModConfigSpec.BooleanValue SHOW_TUTORIALS;
     public static final ModConfigSpec.BooleanValue SHOW_WINE_COOLER_INFO;
     public static final ModConfigSpec.BooleanValue SHOW_TOY_BRICK_INFO;
+    public static final ModConfigSpec.BooleanValue ENABLE_DETAILED_TEXTURES;
 
     public static boolean enableClaims = false;
     public static int claimMaxCount = 3;
@@ -80,6 +81,7 @@ public class FoundationNeoForgeConfig {
     public static boolean showTutorials = true;
     public static boolean showWineCoolerInfo = true;
     public static boolean showToyBrickInfo = true;
+    public static boolean enableDetailedTextures = true;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -124,6 +126,10 @@ public class FoundationNeoForgeConfig {
         SHOW_TOY_BRICK_INFO = builder.comment("Shows what you can do with Toy Bricks and the Toy Brick Box while you look at them.").define("showToyBrickInfo", true);
         builder.pop();
 
+        builder.comment("How menus look.").push("Misc");
+        ENABLE_DETAILED_TEXTURES = builder.comment("Menus and the recipe book of all Let's Do mods use detailed textures. Turn it off for the plain Minecraft look. Only affects your own screen.").define("enableDetailedTextures", true);
+        builder.pop();
+
         COMMON_CONFIG = builder.build();
         collectClaimOptions(COMMON_CONFIG.getValues());
     }
@@ -146,6 +152,7 @@ public class FoundationNeoForgeConfig {
         showTutorials = SHOW_TUTORIALS.get();
         showWineCoolerInfo = SHOW_WINE_COOLER_INFO.get();
         showToyBrickInfo = SHOW_TOY_BRICK_INFO.get();
+        enableDetailedTextures = ENABLE_DETAILED_TEXTURES.get();
         enableClaims = ENABLE_CLAIMS.get();
         claimMaxCount = CLAIM_MAX_COUNT.get();
         claimMaxChunks = CLAIM_MAX_CHUNKS.get();

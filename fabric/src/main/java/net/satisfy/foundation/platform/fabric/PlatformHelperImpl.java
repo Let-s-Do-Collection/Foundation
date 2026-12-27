@@ -200,4 +200,8 @@ public class PlatformHelperImpl extends PlatformHelper {
     public static int grantedLimit(ServerPlayer player, String key) {
         return FabricLoader.getInstance().isModLoaded("fabric-permissions-api-v0") ? FabricPermissions.limit(player, "foundation.claims." + key) : -1;
     }
+
+    public static boolean enableDetailedTextures() {
+        return config().misc.enableDetailedTextures;
+    }
 }
